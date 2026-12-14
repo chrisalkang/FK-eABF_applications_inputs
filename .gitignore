@@ -1,0 +1,13 @@
+# Simulation output
+*.tpr
+*.cpt
+*.xtc
+*.trr
+*.edr
+*.log
+mdout.mdp
+COLVAR*
+\#*\#
+bck.*
+**/output/*
+!**/output/.gitkeep

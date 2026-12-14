@@ -1,0 +1,37 @@
+WHOLEMOLECULES ENTITY0=1-42
+phi1: TORSION ATOMS=5,7,9,15
+phi2: TORSION ATOMS=15,17,19,25
+phi3: TORSION ATOMS=25,27,29,35
+psi1: TORSION ATOMS=7,9,15,17
+psi2: TORSION ATOMS=17,19,25,27
+psi3: TORSION ATOMS=27,29,35,37
+omega0: TORSION ATOMS=2,5,7,9
+omega1: TORSION ATOMS=9,15,17,19
+omega2: TORSION ATOMS=19,25,27,29
+omega3: TORSION ATOMS=29,35,37,39
+
+eabf: DRR ...
+    ARG=phi1,phi2,phi3
+    FULLSAMPLES=100
+    GRID_MIN=-pi,-pi,-pi
+    GRID_MAX=pi,pi,pi
+    GRID_SPACING=0.1,0.1,0.1
+    FRICTION=8.0,8.0,8.0
+    TAU=0.5,0.5,0.5
+    KAPPA=500,500,500
+    OUTPUTFREQ=50000
+    HISTORYFREQ=500000
+...
+
+metad: METAD RESTART=NO ...
+    ARG=eabf.phi1_fict,eabf.phi2_fict,eabf.phi3_fict
+    PACE=1000
+    SIGMA=0.3,0.3,0.3
+    HEIGHT=3.0
+    TEMP=298.15
+    BIASFACTOR=20
+    GRID_MIN=-pi,-pi,-pi GRID_MAX=pi,pi,pi
+    FILE=HILLS
+...
+
+PRINT STRIDE=500 ARG=phi1,phi2,phi3,eabf.phi1_fict,eabf.phi2_fict,eabf.phi3_fict,psi1,psi2,psi3,omega0,omega1,omega2,omega3 FILE=COLVAR

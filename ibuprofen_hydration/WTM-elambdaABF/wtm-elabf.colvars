@@ -1,0 +1,54 @@
+colvarsTrajFrequency     5000
+colvarsRestartFrequency  5000
+
+colvar {
+    name l
+    extendedLagrangian on
+    extendedMass 150000
+    extendedLangevinDamping 1000
+
+    lowerBoundary 0
+    upperBoundary 1
+    reflectingLowerBoundary  on
+    reflectingUpperBoundary  on
+    width 0.01
+
+    subtractAppliedForce  on
+    expandBoundaries      on
+
+    alchLambda {
+    }
+    outputTotalForce
+    outputAppliedForce
+}
+
+colvar {
+    name theta
+    width 5
+    extendedLagrangian    on
+    extendedFluctuation   5
+    subtractAppliedForce  on
+    dihedral {
+        group1 {atomNumbers {4}}
+        group2 {atomNumbers {3}}
+        group3 {atomNumbers {2}}
+        group4 {atomNumbers {1}}
+    }
+}
+
+abf {
+    colvars       l theta
+    fullSamples   500
+    outputFreq    250000
+    historyFreq   250000
+}
+
+metadynamics {
+    colvars             l theta
+    hillWeight          0.1
+    hillWidth           3
+    wellTempered        on
+    biasTemperature     4000
+    keepFreeEnergyFiles on
+    outputFreq          250000
+}

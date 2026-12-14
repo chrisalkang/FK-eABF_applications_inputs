@@ -1,0 +1,49 @@
+colvarsTrajFrequency     5000
+colvarsRestartFrequency  5000
+
+colvar {
+    name l
+    extendedLagrangian on
+    extendedMass 150000
+    extendedLangevinDamping 1000
+
+    lowerBoundary 0
+    upperBoundary 1
+    reflectingLowerBoundary  on
+    reflectingUpperBoundary  on
+    width 0.01
+
+    subtractAppliedForce  on
+    expandBoundaries      on
+
+    alchLambda {
+    }
+    outputTotalForce
+    outputAppliedForce
+}
+
+colvar {
+    name theta
+    width 5
+    extendedLagrangian    on
+    extendedFluctuation   5
+    subtractAppliedForce  on
+    dihedral {
+        group1 {atomNumbers {4}}
+        group2 {atomNumbers {3}}
+        group3 {atomNumbers {2}}
+        group4 {atomNumbers {1}}
+    }
+}
+
+fk {
+    name              fk_el
+    colvars           l theta
+    updateBias        on
+    CZARestimator     on
+    historyFreq       250000
+
+    biasFactor        14.0
+    sigma0            0.03  7.0
+    sigmaMin          0.01  5.0
+}

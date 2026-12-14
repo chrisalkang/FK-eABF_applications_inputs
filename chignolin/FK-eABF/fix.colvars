@@ -1,0 +1,137 @@
+colvarsTrajFrequency       1000
+colvarsRestartFrequency    10000
+smp                        off
+
+colvar {
+   name apath_s
+
+   lowerBoundary           0.06
+   upperBoundary           0.95
+   width                  0.005
+   subtractAppliedForce      on
+   reflectingLowerBoundary   on
+   reflectingUpperBoundary   on
+
+   extendedLagrangian        on
+   extendedFluctuation    0.006
+   extendedLangevinDamping  1.0
+
+   aspathCV {
+      weights { 0.70710678118654752440 0.70710678118654752440 }
+      distance {
+         group1 {
+           atomnumbers  31
+         }
+         group2 {
+           atomnumbers  92
+         }
+      }
+      distance {
+         group1 {
+           atomnumbers  31
+         }
+         group2 {
+           atomnumbers 106
+         }
+      }
+      pathFile ./path.txt
+   }
+}
+
+colvar {
+    name apath_z
+
+    azpathCV {
+      weights { 0.70710678118654752440 0.70710678118654752440 }
+      distance {
+         group1 {
+           atomnumbers  31
+         }
+         group2 {
+           atomnumbers  92
+         }
+      }
+      distance {
+         group1 {
+           atomnumbers  31
+         }
+         group2 {
+           atomnumbers 106
+         }
+      }
+      pathFile ./path.txt
+   }
+}
+
+colvar {
+   name hydrogenbond1
+
+   distance {
+      group1 {
+        atomnumbers  31
+      }
+      group2 {
+        atomnumbers  92
+      }
+   }
+}
+
+colvar {
+   name hydrogenbond2
+
+   distance {
+      group1 {
+        atomnumbers  31
+      }
+      group2 {
+        atomnumbers 106
+      }
+   }
+}
+
+harmonicWalls {
+    name                res_apath_s
+    colvars             apath_s
+    lowerWalls          0.06
+    upperWalls          0.95
+    forceConstant       10.0
+    outputEnergy        on
+}
+
+fk {
+    name              fk_s
+    colvars           apath_s
+    updateBias        on
+    CZARestimator     on
+    pace              1
+    refreshStride     1000
+    biasFactor        4
+    sigma0            0.005
+    sigmaMin          0.005
+    historyFreq       250000
+    muxClamp          5000
+    maxForce          2000
+}
+
+pathtube {
+    name              tube
+    colvars           apath_z apath_s
+    mode              prescribed
+    zMaxAsymmetric    yes
+    lowerWall         off
+    zHistAutoRange    on
+    jacobianDim       2
+    wallReweight      on
+    forceConstant     300.0
+    nBins             99
+    sRange            0.06 0.95
+    binSmoothing      1.0
+    zMaxProfileFile   stageA_zmax_envelope.dat
+    zFloorProfileFile stageA_zfloor.dat
+    outputProfileFile       output/fix_tube.profile
+    outputProfileFreq       250000
+    anchored          yes
+    outputHistory     no
+    outputEvaluation  no
+    historyFreq       250000
+}

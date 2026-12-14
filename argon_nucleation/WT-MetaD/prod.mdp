@@ -1,0 +1,32 @@
+integrator      = sd
+dt              = 0.005
+nsteps          = 200000000
+tinit           = 0
+continuation    = yes
+
+cutoff-scheme   = Verlet
+nstlist         = 10
+pbc             = xyz
+verlet-buffer-tolerance = 0.005
+
+vdwtype         = Cut-off
+vdw-modifier    = Potential-shift
+rvdw            = 2.298
+DispCorr        = no
+
+coulombtype     = Cut-off
+rcoulomb        = 2.298
+
+tc-grps         = System
+tau-t           = 1.0
+ref-t           = 80.7
+ld-seed         = -1
+
+comm-mode       = Linear
+nstcomm         = 100
+
+gen-vel         = no
+
+nstlog             = 10000
+nstenergy          = 10000
+nstxout-compressed = 200000

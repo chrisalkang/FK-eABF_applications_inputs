@@ -1,0 +1,27 @@
+; Lennard-Jones argon -- GROMACS port of in.lammps
+; sigma/epsilon converted from LAMMPS real units:
+;   sigma   = 3.405 A            -> 0.3405 nm
+;   epsilon = 0.23852 kcal/mol   -> 0.997972 kJ/mol  (x 4.184)
+
+[ defaults ]
+; nbfunc  comb-rule  gen-pairs  fudgeLJ  fudgeQQ
+  1        2          no         1.0      1.0
+
+[ atomtypes ]
+; name  at.num  mass      charge  ptype  sigma(nm)  epsilon(kJ/mol)
+  Ar    18      39.948    0.0     A      0.3405     0.997972
+
+[ moleculetype ]
+; name  nrexcl
+  Ar    0
+
+[ atoms ]
+; nr  type  resnr  residue  atom  cgnr  charge  mass
+  1    Ar    1      Ar       Ar    1     0.0     39.948
+
+[ system ]
+LJ argon vapor nucleation
+
+[ molecules ]
+; molecule  count
+  Ar         512

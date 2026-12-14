@@ -1,0 +1,23 @@
+WHOLEMOLECULES ENTITY0=1-42
+phi1: TORSION ATOMS=5,7,9,15
+psi1: TORSION ATOMS=7,9,15,17
+phi2: TORSION ATOMS=15,17,19,25
+psi2: TORSION ATOMS=17,19,25,27
+phi3: TORSION ATOMS=25,27,29,35
+psi3: TORSION ATOMS=27,29,35,37
+omega1: TORSION ATOMS=9,15,17,19
+omega2: TORSION ATOMS=19,25,27,29
+
+opes: OPES_METAD ...
+    ARG=phi1,psi1,phi2,psi2,phi3,psi3
+    TEMP=298.15
+    PACE=500
+    SIGMA=0.3,0.3,0.3,0.3,0.3,0.3
+    BARRIER=160
+    NLIST
+    STATE_WFILE=STATE
+    STATE_WSTRIDE=5000000
+    STORE_STATES
+...
+
+PRINT STRIDE=500 ARG=phi1,psi1,phi2,psi2,phi3,psi3,opes.bias,opes.rct,opes.zed,opes.neff,opes.nker,opes.nlker,opes.nlsteps,omega1,omega2 FILE=COLVAR
