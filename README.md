@@ -15,18 +15,6 @@ Supporting Information of the paper.
 | `ibuprofen_hydration/` | Ibuprofen in water | NAMD + Colvars | Alchemical λ, carboxyl dihedral θ | FK-e/λABF, WTM-e/λABF |
 | `chignolin/` | Chignolin in water | NAMD + Colvars | Path variable *s* | FK-eABF, WTM-eABF |
 
-## Notes
-
-- There is one input set per method. The replicas differ only in their random seeds, and for 3D alanine
-  tripeptide and Leu<sub>5</sub> also in their starting frames.
-- Leu<sub>5</sub>: the folder holds the stratum −45 ≤ *z* ≤ −20 Å. The other four strata (−25 to −5,
-  −10 to 10, 5 to 25 and 20 to 45 Å) change the *z* bounds in `LAMBDA_MIN` and `LAMBDA_MAX`; the three
-  inner strata also start from a smaller box.
-- Chignolin: the folder holds path 1.
-- Some runs were extended with `gmx convert-tpr`, so `nsteps` in an `.mdp` file can be shorter than
-  the run.
-- The NAMD inputs write to the `output/` folder next to them.
-
 ## Requirements
 
 - **GROMACS inputs:** GROMACS patched with PLUMED 2.11 or later, which includes FK-eABF as the
